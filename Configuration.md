@@ -1,0 +1,1 @@
+Here how to configure the library
