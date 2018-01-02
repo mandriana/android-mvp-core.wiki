@@ -12,3 +12,5 @@ This library was made to make it easy to use the MVP architecture with some feat
      if(getView() != null){
          getView().showResult(result);
      }
+
+Ok
