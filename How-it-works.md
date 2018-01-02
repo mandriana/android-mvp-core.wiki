@@ -8,6 +8,7 @@ This library was made to make it easy to use the MVP architecture with some feat
 * being able to cancel a started task
 * being independent from the lifecycle (at least not having to always care about it)
 * avoiding the null check when accessing the view such as
-    if(getView() != null){
-        getView().showResult(result);
-    }
+
+     if(getView() != null){
+         getView().showResult(result);
+     }
