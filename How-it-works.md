@@ -108,13 +108,14 @@ This library enhance the core library be providing two ready to use base classes
 * ```BasePresenterFragment```
 
 The abstract methods you must override are :
+*
 ```java
-@NonNull
-    protected abstract P instantiatePresenter();
+@NonNull protected abstract P instantiatePresenter();
 ```
 and
-
-```java
-@NonNull
-    protected abstract P instantiatePresenter();
+*```java
+@NonNull protected abstract PresenterCache getPresenterCache();
 ```
+
+
+In the second one you must return the ```PresenterCache```instance.
