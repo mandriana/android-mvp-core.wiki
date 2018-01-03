@@ -99,6 +99,22 @@ As you can see the view is available inside each callback as a parameter, the ``
 
 If you only use the core library, you are responsible for the attach/detach process of your view and presenter.
 
-If you use the mvp-base-view library you can access to ```BasePresenterActivity``` and a ```BasePresenterFragment```. These base classes perform all the work for you to tie the view to the presenter.
+If you use the mvp-base-view library you can access to a ```BasePresenterActivity``` and a ```BasePresenterFragment```. These base classes perform all the work for you to tie the view to the presenter.
 
 ## Mvp Base Views
+
+This library enhance the core library be providing two ready to use base classes :
+* ```BasePresenterActivity```
+* ```BasePresenterFragment```
+
+The abstract methods you must override are :
+```java
+@NonNull
+    protected abstract P instantiatePresenter();
+```
+and
+
+```java
+@NonNull
+    protected abstract P instantiatePresenter();
+```
