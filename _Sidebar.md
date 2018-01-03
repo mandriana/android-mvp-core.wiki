@@ -1,1 +1,1 @@
-ok
+[Configuration](Configuration)
