@@ -36,3 +36,15 @@ A presenter should extends the abstract class ```Presenter```. A presenter has a
 A presenter can access the view through the method ```getView()```which is annotated ```@Nullable```. This method does need to be checked against ```null```to access view members or properties.
 
 ### RxPresenter
+
+The RxPresenter is a base presenter which provides features to perform task using RxJava with many benefits :
+* no need to use the ```getView()``` to dispatch results to the view, meaning no null check
+* ability to start observables and cancel them
+* ability to retrieve observables result even after an orientation change or a pause and resume
+
+The main method to start observables is : 
+
+```
+public <Result> void start(@NonNull final String tag, @NonNull Observable<Result> observable, boolean withDefaultSchedulers,
+            @Nullable final OnNext<V, Result> onNext, @Nullable final OnError<V> onError, @Nullable final OnCompleted<V> onCompleted)
+```
