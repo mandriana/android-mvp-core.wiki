@@ -1,3 +1,4 @@
-1. [Home](Home)
-   - [Configuration](Configuration)
-   - [Configuration](Configuration)
+* [Home](Home)
+  - [Why this MVP Library ?](Why this MVP Library ?)
+  - [Configuration](Configuration)
+  - [How it works](How it works)
