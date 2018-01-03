@@ -21,4 +21,4 @@ if(getView() != null){
 ## MVP Core
 
 The core library contains minimal requirements to use the MVP architecture.
-The implementation relies on retaining the presenters in a ```PresenterCache``` to keep them alive across orientation change. Presenters can be manipulated using the ```PresenterController``` class. This controller can be used to attach / detach the view to the presenter, retrieve a presenter from the cache (see [PresenterController](PresenterController))
+The implementation relies on retaining the presenters in a ```PresenterCache``` to keep them alive across orientation change. Presenters can be manipulated using the ```PresenterController``` class. This controller can be used to attach / detach the view to the presenter, retrieve a presenter from the cache (see [PresenterController](../master/android-mvp-core/mvp/src/main/java/com/mandria/android/mvp/PresenterController))
