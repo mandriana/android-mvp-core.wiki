@@ -78,3 +78,22 @@ public class MainPresenter extends RxPresenter<MainView> {
 }
 ```
 
+# StartOnViewAttached
+
+This is a specific method to defer a task when the view is attached.
+
+Let's take the case you asks for permissions. When permission is granted, in ```onRequestPermissionsResult``` you want to perform a task, copying a file for instance.
+
+You may call ```getPresenter().copyFiles()``` but your file manager needs a context. Access to context can be resolved using the previous section. But there is one caveat : in the presenter ```getView()``` is not null only when the view is attached, it means after ```onResume()``` and ```onRequestPermissionsResult``` is called before ```onResume()```.
+
+To resolve this problem, you can use the ```startOnViewAttached``` which will put the task on a queue until the view is attached again :
+
+```java```
+// A tag is necessary and should be the same in the method copyFiles()
+getPresenter().startOnViewAttached(MainPresenter.TASK_COPY_FILES, new Action1<MainView>() {
+    @Override
+    public void call(MainView mainView) {
+        getPresenter().copyFiles();
+    }
+});
+```
