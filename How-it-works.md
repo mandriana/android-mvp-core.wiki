@@ -93,3 +93,4 @@ public class MainPresenter extends RxPresenter<MainView> {
     }
 }
 ```
+As you can see the view is available inside each callback as a parameter, the ```getView()``` method is not used at all. This ensure ```onNextItem(i)```, ```onTaskFailed()``` and ```onTaskCompleted()``` are called with a non null view i.e the view is attached.
