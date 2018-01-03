@@ -9,7 +9,7 @@ This library was made to make it easy to use the MVP architecture with some feat
 * use of RxJava
 * being able to start a Rx stream without having to manually dispose or restart it in cases like orientation change, application paused then resumed
 * avoiding the null check when accessing the view such as :
-```
+```java
 if(getView() != null){
    getView().showResult(result);
 }
