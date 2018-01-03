@@ -42,7 +42,7 @@ The RxPresenter is a base presenter which provides features to perform task usin
 * ability to start observables and cancel them
 * ability to retrieve observables result even after an orientation change or a pause and resume
 
-The main method to start observables is : 
+The full method to start observables is : 
 
 ```
 public <Result> void start(@NonNull final String tag,
@@ -52,3 +52,5 @@ public <Result> void start(@NonNull final String tag,
                            @Nullable final OnError<V> onError,
                            @Nullable final OnCompleted<V> onCompleted)
 ```
+
+Shortcuts of this method are also available ([RxPresenter](../blob/master/mvp/src/main/java/com/mandria/android/mvp/rx/RxPresenter.java))
