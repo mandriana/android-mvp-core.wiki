@@ -45,6 +45,10 @@ The RxPresenter is a base presenter which provides features to perform task usin
 The main method to start observables is : 
 
 ```
-public <Result> void start(@NonNull final String tag, @NonNull Observable<Result> observable, boolean withDefaultSchedulers,
-            @Nullable final OnNext<V, Result> onNext, @Nullable final OnError<V> onError, @Nullable final OnCompleted<V> onCompleted)
+public <Result> void start(@NonNull final String tag,
+                           @NonNull Observable<Result> observable,
+                           boolean withDefaultSchedulers,
+                           @Nullable final OnNext<V, Result> onNext,
+                           @Nullable final OnError<V> onError,
+                           @Nullable final OnCompleted<V> onCompleted)
 ```
