@@ -19,6 +19,7 @@ public interface ContextView {
 ```java
 public interface MainView extends ContextView {
     void onTaskCompleted();
+    void onTaskFailed();
 }
 ```
 
@@ -40,5 +41,36 @@ public class MainActivity extends BasePresenterActivity<MainPresenter>
     }
 
     // ... Make a call to getPresenter().doTask()
+}
+```
+
+4. Access the context in the presenter
+
+```java
+public class MainPresenter extends RxPresenter<MainView> {
+    public static final String TASK = "myTask";
+
+    public void doTask(){
+        MainView view = getView();
+        if(view != null){
+            // You can access the context
+            String s = view.getCurrentContext().getResources().getString(R.string.sample);
+
+            start(TASK, Observable.just(s), 
+                null,
+                new OnError<MainView>() {
+                    @Override
+                    public void call(@NonNull MainView mainView, @NonNull Throwable throwable) {
+                        mainView.onTaskFailed();
+                    }
+                },
+                new OnCompleted<MainView>() {
+                    @Override
+                    public void call(@NonNull MainView mainView) {
+                        mainView.onTaskCompleted();
+                    }
+                }));
+        }
+    }
 }
 ```
