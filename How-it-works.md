@@ -118,3 +118,19 @@ And :
 @NonNull protected abstract PresenterCache getPresenterCache();
 ```
 where you must return the ```PresenterCache``` instance.
+
+### View attached and detached
+
+As mentioned previously the view will be attached to the presenter in ```onResume()``` and detached in ```onPause```. This choice was made to manipulate the view when it is visible to the user. In a next version a configurator will be available to attach view in onStart or onResume and detaching it in the corresponding method.
+
+### Presenter destruction
+
+When a presenter is destroyed using the ```destroyPresenter()``` method, it is removed from the presenter cache.
+
+#### BasePresenterActivity
+
+If you use this class, the presenter will be destroyed automatically when ```onPause``` is called with ```isFinishing()```  returning true or when calling ```finish()```. You can manually fire a presenter destruction by calling ```destroyPresenter()```.
+
+#### BasePresenterFragment
+
+With fragments the destruction depends on the call of ```onPause()``` with ```getActivity().isChangingConfigurations()``` returning false. Because fragments lifecycle can be more complex (using view pager for instance), you may have to deal with the presenter destruction yourself when needed using the method ```destroyPresenter()```.
