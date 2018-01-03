@@ -44,7 +44,7 @@ The RxPresenter is a base presenter which provides features to perform task usin
 
 The full method to start observables is : 
 
-```
+```java
 public <Result> void start(@NonNull final String tag,
                            @NonNull Observable<Result> observable,
                            boolean withDefaultSchedulers,
@@ -65,7 +65,7 @@ The parameters of this methods are :
 
 Shortcuts of this method are also available ([RxPresenter](../blob/master/mvp/src/main/java/com/mandria/android/mvp/rx/RxPresenter.java))) if you only need the OnNext and OnError callbacks ...
 
-```
+```java
 public class MainPresenter extends RxPresenter<MainView> {
     
     private static final String TASK_DO_STUFF = "doStuff";
