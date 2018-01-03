@@ -94,3 +94,11 @@ public class MainPresenter extends RxPresenter<MainView> {
 }
 ```
 As you can see the view is available inside each callback as a parameter, the ```getView()``` method is not used at all. This ensure ```onNextItem(i)```, ```onTaskFailed()``` and ```onTaskCompleted()``` are called with a non null view i.e the view is attached.
+
+#### View attached and detached
+
+If you only use the core library, you are responsible for the attach/detach process of your view and presenter.
+
+If you use the mvp-base-view library you can access to ```BasePresenterActivity``` and a ```BasePresenterFragment```. These base classes perform all the work for you to tie the view to the presenter.
+
+## Mvp Base Views
