@@ -39,6 +39,6 @@ public class MainActivity extends BasePresenterActivity<MainPresenter>
         return this;
     }
 
-    // ...
+    // ... Make a call to getPresenter().doTask()
 }
 ```
