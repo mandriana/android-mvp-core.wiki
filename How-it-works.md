@@ -53,4 +53,12 @@ public <Result> void start(@NonNull final String tag,
                            @Nullable final OnCompleted<V> onCompleted)
 ```
 
-Shortcuts of this method are also available ([RxPresenter](../blob/master/mvp/src/main/java/com/mandria/android/mvp/rx/RxPresenter.java))
+The parameters of this methods are : 
+* tag : a tag to identify a task which will be used in case of cancellation
+* observable : the observable to execute
+* withDefaultSchedulers : a boolean to set to use default schedulers which are ```observable.observeOn(AndroidSchedulers.mainThread()).subscribeOn(Schedulers.io())````
+* onNext : on next action with two parameters which are typed on the view type ```V``` and result type ```Result````
+* onError : on error callback with two parameters which are the view and the throwable
+* onCompleted : on completed callback with the view as parameter
+
+Shortcuts of this method are also available ([RxPresenter](../blob/master/mvp/src/main/java/com/mandria/android/mvp/rx/RxPresenter.java)) if you only need the OnNext and OnError callbacks ...
