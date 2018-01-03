@@ -108,15 +108,13 @@ This library enhance the core library be providing two ready to use base classes
 * ```BasePresenterFragment```
 
 The abstract methods you must override are :
-*
 ```java
 @NonNull protected abstract P instantiatePresenter();
 ```
-and
-*
+where you need to instantiate your presenter. Keep in mind that a presenter is instantiated only the first time it is accessed using the ```getPresenter()``` method. If you do not call this method, no instantiation will be performed, avoiding allocating memory for unused presenter.
+
+And :
 ```java
 @NonNull protected abstract PresenterCache getPresenterCache();
 ```
-
-
-In the second one you must return the ```PresenterCache```instance.
+where you must return the ```PresenterCache```instance.
