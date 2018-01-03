@@ -77,3 +77,4 @@ public class MainPresenter extends RxPresenter<MainView> {
     }
 }
 ```
+
