@@ -52,30 +52,3 @@ public <Result> void start(@NonNull final String tag,
                            @Nullable final OnError<V> onError,
                            @Nullable final OnCompleted<V> onCompleted)
 ```
-public class MainPresenter extends RxPresenter<MainView> {
-    
-    private static final String TASK_DO_STUFF = "doStuff";
-    
-    public void doStuff() {
-        start(TASK_DO_STUFF, Observable.just(1,2,3,4),
-                new OnNext<MainView, Integer>() {
-                    @Override
-                    public void call(@NonNull MainView mainView, @NonNull Integer i) {
-                        mainView.onNextItem(i);
-                    }
-                },
-                new OnError<MainView>() {
-                    @Override
-                    public void call(@NonNull MainView mainView, @NonNull Throwable throwable) {
-                        mainView.onTaskFailed();
-                    }
-                },
-                new OnCompleted<MainView>() {
-                    @Override
-                    public void call(@NonNull MainView mainView) {
-                        mainView.onTaskCompleted();
-                    }
-                });
-    }
-}
-```
