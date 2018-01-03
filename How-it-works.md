@@ -1,30 +1,12 @@
 This section goal is to present the library architecture behind the fact that it is MVP.
 
-# Why this MVP Library ?
-
-Many articles explain the purpose of the MVP architecture, its advantages ... and explain how you can implement it, with samples on github repositories. I will let you find out these articles.
-
-This library was made to make it easy to use the MVP architecture with some features in mind :
-* being "independent" from the lifecycle (not having to deal with lifecycle manually each time I use a presenter)
-* use of RxJava
-* being able to start a Rx stream without having to manually dispose or restart it in cases like orientation change, application paused then resumed
-* avoiding the null check when accessing the view such as :
-```java
-if(getView() != null){
-   getView().showResult(result);
-}
-```
-* being able to cancel a started task
-
-# How it works
-
-## MVP Core
+# MVP Core
 
 The core library contains minimal requirements to use the MVP architecture.
 
 The implementation relies on retaining the presenters in a ```PresenterCache``` to keep them alive across orientation change. Presenters can be manipulated using the ```PresenterController``` class. This controller can be used to attach / detach the view to the presenter, retrieve a presenter from the cache (see [PresenterController](../blob/master/mvp/src/main/java/com/mandria/android/mvp/PresenterController.java))
 
-### Presenter
+## Presenter
 
 A presenter should extends the abstract class ```Presenter```. A presenter has a lifecycle and can be notified of the times the view is attached to the presenter or detached. Available methods for override are :
 * ```onCreate``` : called when the presenter is created (instantiated)
@@ -35,7 +17,7 @@ A presenter should extends the abstract class ```Presenter```. A presenter has a
 
 A presenter can access the view through the method ```getView()```which is annotated ```@Nullable```. This method does need to be checked against ```null```to access view members or properties.
 
-### RxPresenter
+## RxPresenter
 
 The RxPresenter is a base presenter which provides features to perform task using RxJava with many benefits :
 * no need to use the ```getView()``` to dispatch results to the view, meaning no null check
@@ -95,13 +77,13 @@ public class MainPresenter extends RxPresenter<MainView> {
 ```
 As you can see the view is available inside each callback as a parameter, the ```getView()``` method is not used at all. This ensure ```onNextItem(i)```, ```onTaskFailed()``` and ```onTaskCompleted()``` are called with a non null view i.e the view is attached.
 
-#### View attached and detached
+### View attached and detached
 
 If you only use the core library, you are responsible for the attach/detach process of your view and presenter.
 
 If you use the mvp-base-view library you can access to a ```BasePresenterActivity``` and a ```BasePresenterFragment```. These base classes perform all the work for you to tie the view to the presenter.
 
-## Mvp Base Views
+# Mvp Base Views
 
 This library enhance the core library be providing two ready to use base classes :
 * ```BasePresenterActivity```
@@ -119,18 +101,18 @@ And :
 ```
 where you must return the ```PresenterCache``` instance.
 
-### View attached and detached
+## View attached and detached
 
 As mentioned previously the view will be attached to the presenter in ```onResume()``` and detached in ```onPause```. This choice was made to manipulate the view when it is visible to the user. In a next version a configurator will be available to attach view in onStart or onResume and detaching it in the corresponding method.
 
-### Presenter destruction
+## Presenter destruction
 
 When a presenter is destroyed using the ```destroyPresenter()``` method, it is removed from the presenter cache.
 
-#### BasePresenterActivity
+### BasePresenterActivity
 
 If you use this class, the presenter will be destroyed automatically when ```onPause``` is called with ```isFinishing()```  returning true or when calling ```finish()```. You can manually fire a presenter destruction by calling ```destroyPresenter()```.
 
-#### BasePresenterFragment
+### BasePresenterFragment
 
 With fragments the destruction depends on the call of ```onPause()``` with ```getActivity().isChangingConfigurations()``` returning false. Because fragments lifecycle can be more complex (using view pager for instance), you may have to deal with the presenter destruction yourself when needed using the method ```destroyPresenter()```.
