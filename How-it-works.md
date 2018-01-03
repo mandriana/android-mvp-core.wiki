@@ -113,7 +113,8 @@ The abstract methods you must override are :
 @NonNull protected abstract P instantiatePresenter();
 ```
 and
-*```java
+*
+```java
 @NonNull protected abstract PresenterCache getPresenterCache();
 ```
 
