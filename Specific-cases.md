@@ -48,11 +48,14 @@ public class MainActivity extends BasePresenterActivity<MainPresenter>
 
 ```java
 public class MainPresenter extends RxPresenter<MainView> {
+
     public static final String TASK = "myTask";
 
     public void doTask(){
         MainView view = getView();
+
         if(view != null){
+
             // You can access the context
             String s = view.getCurrentContext().getResources().getString(R.string.sample);
 
@@ -69,7 +72,7 @@ public class MainPresenter extends RxPresenter<MainView> {
                     public void call(@NonNull MainView mainView) {
                         mainView.onTaskCompleted();
                     }
-                }));
+                });
         }
     }
 }
