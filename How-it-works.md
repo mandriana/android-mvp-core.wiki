@@ -24,6 +24,8 @@ The core library contains minimal requirements to use the MVP architecture.
 
 The implementation relies on retaining the presenters in a ```PresenterCache``` to keep them alive across orientation change. Presenters can be manipulated using the ```PresenterController``` class. This controller can be used to attach / detach the view to the presenter, retrieve a presenter from the cache (see [PresenterController](../blob/master/mvp/src/main/java/com/mandria/android/mvp/PresenterController.java))
 
+### Presenter
+
 A presenter should extends the abstract class ```Presenter```. A presenter has a lifecycle and can be notified of the times the view is attached to the presenter or detached. Available methods for override are :
 * ```onCreate``` : called when the presenter is created (instantiated)
 * ```onCreateThenAttached``` : called the first time the view is attached to the presenter
@@ -31,4 +33,6 @@ A presenter should extends the abstract class ```Presenter```. A presenter has a
 * ```onViewDetached``` : called when the view is detached
 * ```onDestroy``` : called when the presenter is destroyed
 
-A presenter can access the view through the method ```getView()```which is ```@Nullable```.
+A presenter can access the view through the method ```getView()```which is annotated ```@Nullable```. This method does need to be checked against ```null```to access view members or properties.
+
+### RxPresenter
