@@ -97,3 +97,5 @@ getPresenter().startOnViewAttached(MainPresenter.TASK_COPY_FILES, new Action1<Ma
     }
 });
 ```
+
+When ```getPresenter().copyFiles()``` the view will be attached and you will be able to access the context.
