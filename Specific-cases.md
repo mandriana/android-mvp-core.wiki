@@ -88,7 +88,7 @@ You may call ```getPresenter().copyFiles()``` but your file manager needs a cont
 
 To resolve this problem, you can use the ```startOnViewAttached``` which will put the task on a queue until the view is attached again :
 
-```java```
+```java
 // A tag is necessary and should be the same in the method copyFiles()
 getPresenter().startOnViewAttached(MainPresenter.TASK_COPY_FILES, new Action1<MainView>() {
     @Override
