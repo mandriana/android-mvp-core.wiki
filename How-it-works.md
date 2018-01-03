@@ -62,3 +62,25 @@ The parameters of this methods are :
 * onCompleted : on completed callback with the view as parameter
 
 Shortcuts of this method are also available ([RxPresenter](../blob/master/mvp/src/main/java/com/mandria/android/mvp/rx/RxPresenter.java)) if you only need the OnNext and OnError callbacks ...
+
+```
+start("TaskTag", Observable.just(1,2,3,4),
+                new OnNext<MainView, Integer>() {
+                    @Override
+                    public void call(@NonNull MainView mainView, @NonNull Integer i) {
+                        mainView.onNextItem(i);
+                    }
+                },
+                new OnError<MainView>() {
+                    @Override
+                    public void call(@NonNull MainView mainView, @NonNull Throwable throwable) {
+                        mainView.onTaskFailed();
+                    }
+                },
+                new OnCompleted<MainView>() {
+                    @Override
+                    public void call(@NonNull MainView mainView) {
+                        mainView.onTaskCompleted();
+                    }
+                });
+```
