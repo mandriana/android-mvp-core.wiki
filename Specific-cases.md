@@ -25,7 +25,20 @@ public interface MainView extends ContextView {
 3. Implement the view :
 
 ```java
-public class MainActivity extends BasePresenterActivity<MainPresenter> implements MainView {
+public class MainActivity extends BasePresenterActivity<MainPresenter> 
+    implements MainView {
 
+    @NonNull
+    @Override
+    protected MainPresenter instantiatePresenter() {
+        return new MainPresenter();
+    }
+
+    @Override
+    public Context getCurrentContext(){
+        return this;
+    }
+
+    // ...
 }
 ```
