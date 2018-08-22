@@ -1,6 +1,6 @@
 To use the library you should at least include this line to your gradle config :
 
-    compile 'com.github.mandriana:mvp-core:1.0.6'
+    compile 'com.github.mandriana:mvp-core:2.0.0'
 
 The library comes with base views, where presenters are already bound to activity and fragment lifecycle.
 There are two versions :
@@ -10,6 +10,6 @@ There are two versions :
 Use one of the lines below depending on what you want :
 
     // To use base views library
-    compile 'com.github.mandriana:mvp-base-views:1.0.6'
+    compile 'com.github.mandriana:mvp-base-views:2.0.0'
     // To use base views with dagger module library
-    compile 'com.github.mandriana:mvp-base-views-dagger:1.0.6'
+    compile 'com.github.mandriana:mvp-base-views-dagger:2.0.0'
