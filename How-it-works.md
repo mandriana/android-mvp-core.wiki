@@ -85,6 +85,10 @@ If you use the mvp-base-view library you can access to a ```BasePresenterActivit
 
 # Mvp Base Views
 
+## Since to 1.1.0
+
+## Prior to 1.1.0 (with or without dagger
+
 This library enhance the core library be providing two ready to use base classes :
 * ```BasePresenterActivity```
 * ```BasePresenterFragment```
