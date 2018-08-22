@@ -85,9 +85,27 @@ If you use the mvp-base-view library you can access to a ```BasePresenterActivit
 
 # Mvp Base Views
 
-## Since to 1.1.0
+## Since to 1.1.0 (with dagger)
 
-## Prior to 1.1.0 (with or without dagger
+Constructor injection is now easier with dagger.
+
+There is no need anymore of the functions injectActivity(), injectFragment() and instantiatePresenter() in the ```BasePresenterActivity``` nor ```BasePresenterFragment```. Instead you can just :
+
+```
+@PresenterClass(MainPresenter.class)
+public class MainActivity extends BasePresenterActivity<MainPresenter> implements MainView {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        MVPApplication.mAppComponent.inject(this);
+        super.onCreate(savedInstanceState);
+
+        ...
+    }
+}
+```
+
+## Prior to 1.1.0 (with or without dagger)
 
 This library enhance the core library be providing two ready to use base classes :
 * ```BasePresenterActivity```
